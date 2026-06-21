@@ -1,0 +1,16 @@
+Zone,DenialReason,denial_count
+LTG,Invalid Facility Code,392
+TEG,Invalid Facility Code,312
+BMG,Invalid Facility Code,164
+LTG,Invalid Badge,123
+PHG,Invalid Facility Code,100
+BMG,Invalid Badge,69
+ORG,Invalid Facility Code,48
+PHG,Invalid Badge,48
+JMDCP,Invalid Badge,37
+LTG,Invalid Access Level,19
+AYG,Invalid Badge,18
+BMG,Invalid Access Level,11
+TEG,Invalid Badge,7
+TEG,Invalid Access Level,5
+NRG,Invalid Access Level,3

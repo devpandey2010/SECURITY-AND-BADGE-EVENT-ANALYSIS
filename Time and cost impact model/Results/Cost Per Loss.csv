@@ -1,0 +1,6 @@
+ShiftLabel,denial_count,hours_at_5sec,cost_inr_at_5sec,hours_at_10sec,cost_inr_at_10sec,hours_at_15sec,cost_inr_at_15sec
+Shift A (6AM-2PM),3065,4.26,639.0,8.51,1277.0,12.77,1916.0
+Shift B (2PM-10PM),3368,4.68,702.0,9.36,1403.0,14.03,2105.0
+Shift C (10PM-6AM),1316,1.83,274.0,3.66,548.0,5.48,823.0
+Gen Shift (9AM-5:30PM),3823,5.31,796.0,10.62,1593.0,15.93,2389.0
+TOTAL (Full Day),7749,10.76,1614.0,21.52,3229.0,32.29,4843.0

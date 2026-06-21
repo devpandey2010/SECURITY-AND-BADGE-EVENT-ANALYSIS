@@ -1,0 +1,11 @@
+Device,Zone,AccessPointType,Direction,total_denials,unique_denied_cards
+JSR-LTG-D27-CR1-Tripod_10_Entry,LTG,Turnstile_Tripod,Entry,23567,1
+JSR-LTG-D17-CR2-4_Wheeler_Exit,LTG,4-Wheeler,Exit,1985,24
+JSR-TEG-D4-CR2-4_Wheeler_Entry,TEG,4-Wheeler,Entry,1001,35
+JSR-TEG-D7-CR2-4_Wheeler_Exit,TEG,4-Wheeler,Exit,848,42
+JSR-LTG-D18-CR1-4_Wheeler_Entry,LTG,4-Wheeler,Entry,807,28
+JSR-BMG-D4-CR2-4_Wheeler_Exit,BMG,4-Wheeler,Exit,610,24
+JSR-BMG-D6-CR1-4_Wheeler_Entry,BMG,4-Wheeler,Entry,439,20
+JSR-PHG-D9-CR1-4_Wheeler_Entry,PHG,4-Wheeler,Entry,411,20
+JSR-ORG-D4-LCR2-4_Wheeler_Exit,ORG,4-Wheeler,Exit,393,16
+JSR-PHG-D10-CR2-4_Wheeler_Exit,PHG,4-Wheeler,Exit,230,12

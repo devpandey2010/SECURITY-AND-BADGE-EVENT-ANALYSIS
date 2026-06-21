@@ -1,0 +1,28 @@
+Zone,DenialReason,count
+AYG,Invalid Badge,57
+AYG,Invalid Card Format,1
+BMG,Invalid Facility Code,988
+BMG,Invalid Badge,252
+BMG,Invalid Access Level,16
+HSM,Invalid Facility Code,75
+ITS,Invalid Badge,81
+ITS,Invalid Card Format,11
+ITS,Invalid Access Level,2
+JMDCP,Invalid Badge,104
+LDC,Invalid Access Level,7
+LDC,Invalid Facility Code,2
+LTG,Invalid Card Format,23523
+LTG,Invalid Facility Code,2661
+LTG,Invalid Badge,530
+LTG,Invalid Access Level,66
+NRG,Invalid Access Level,4
+ORG,Invalid Facility Code,507
+ORG,Invalid Badge,21
+ORG,Invalid Card Format,12
+PHG,Invalid Facility Code,623
+PHG,Invalid Badge,143
+PHG,Invalid Access Level,8
+RFS,Invalid Card Format,5
+TEG,Invalid Facility Code,1819
+TEG,Invalid Badge,36
+TEG,Invalid Access Level,22

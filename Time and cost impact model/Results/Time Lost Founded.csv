@@ -1,0 +1,4 @@
+ShiftABC,denial_count,seconds_lost_at_5sec,seconds_lost_at_10sec,seconds_lost_at_15sec,minutes_lost_at_10sec
+Shift A (6AM-2PM),3065,15325,30650,45975,510.8
+Shift B (2PM-10PM),3368,16840,33680,50520,561.3
+Shift C (10PM-6AM),1316,6580,13160,19740,219.3

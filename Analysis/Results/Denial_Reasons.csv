@@ -1,0 +1,5 @@
+DenialReason,count,pct_of_denials
+Invalid Card Format,23552,74.59
+Invalid Facility Code,6675,21.14
+Invalid Badge,1224,3.88
+Invalid Access Level,125,0.4

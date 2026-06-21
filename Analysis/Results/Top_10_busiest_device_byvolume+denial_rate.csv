@@ -1,0 +1,11 @@
+Device,Zone,Direction,AccessPointType,total_events,denial_rate_pct
+JSR-LTG-D27-CR1-Tripod_10_Entry,LTG,Entry,Turnstile_Tripod,23567,100.0
+JSR-LTG-D17-CR2-4_Wheeler_Exit,LTG,Exit,4-Wheeler,3614,54.9
+JSR-BMG-D13-CR1-Tripod_2_Entry,BMG,Entry,Turnstile_Tripod,2549,1.5
+JSR-BMG-D11-CR2-Tripod_4_Exit,BMG,Exit,Turnstile_Tripod,2238,1.5
+JSR-TEG-D4-CR2-4_Wheeler_Entry,TEG,Entry,4-Wheeler,1802,55.5
+JSR-LTG-D18-CR1-4_Wheeler_Entry,LTG,Entry,4-Wheeler,1754,46.0
+JSR-BMG-D12-CR2-Tripod_3_Exit,BMG,Exit,Turnstile_Tripod,1719,1.5
+JSR-TEG-D7-CR2-4_Wheeler_Exit,TEG,Exit,4-Wheeler,1617,52.4
+JSR-LTG-D24-CR1-Tripod_07_Entry,LTG,Entry,Turnstile_Tripod,1289,3.9
+JSR-LTG-D24-CR2-Tripod_07_Exit,LTG,Exit,Turnstile_Tripod,1226,2.9

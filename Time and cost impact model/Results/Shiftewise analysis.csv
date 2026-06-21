@@ -1,0 +1,6 @@
+ShiftABC,GenShiftFlag,genuine_denial_count
+Shift A (6AM-2PM),Gen Shift (9AM-5:30PM),1624
+Shift A (6AM-2PM),Not Gen Shift,1441
+Shift B (2PM-10PM),Gen Shift (9AM-5:30PM),2199
+Shift B (2PM-10PM),Not Gen Shift,1169
+Shift C (10PM-6AM),Not Gen Shift,1316

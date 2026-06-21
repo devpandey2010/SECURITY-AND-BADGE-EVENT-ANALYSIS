@@ -1,0 +1,5 @@
+AccessPointType,total_events,granted,denied,denial_rate_pct
+Turnstile_Tripod,60278,35863,24415,0.0
+4-Wheeler,12975,6123,6852,0.0
+2-Wheeler,12216,12094,122,0.0
+Other,3259,3072,187,0.0

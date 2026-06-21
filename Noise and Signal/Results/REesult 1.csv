@@ -1,0 +1,4 @@
+DenialReason,COUNT(*)
+Invalid Badge,214
+Invalid Card Format,23552
+Invalid Facility Code,61

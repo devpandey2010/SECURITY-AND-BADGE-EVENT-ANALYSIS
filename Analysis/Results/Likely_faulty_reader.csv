@@ -1,0 +1,4 @@
+Device,Zone,AccessPointType,total_attempts
+JSR-LTG-D27-CR1-Tripod_10_Entry,LTG,Turnstile_Tripod,23567
+JSR-HSM-D3-CR2-EXIT,HSM,Other,75
+JSR-LDC-D1-CR1-Tripod_Entry,LDC,Turnstile_Tripod,5

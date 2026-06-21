@@ -1,0 +1,13 @@
+Zone,Device,events
+LTG,JSR-LTG-D17-CR2-4_Wheeler_Exit,1587
+TEG,JSR-TEG-D4-CR2-4_Wheeler_Entry,871
+LTG,JSR-LTG-D18-CR1-4_Wheeler_Entry,745
+TEG,JSR-TEG-D7-CR2-4_Wheeler_Exit,731
+BMG,JSR-BMG-D4-CR2-4_Wheeler_Exit,495
+BMG,JSR-BMG-D6-CR1-4_Wheeler_Entry,366
+PHG,JSR-PHG-D9-CR1-4_Wheeler_Entry,347
+ORG,JSR-ORG-D4-LCR2-4_Wheeler_Exit,323
+PHG,JSR-PHG-D10-CR2-4_Wheeler_Exit,202
+ORG,JSR-ORG-D3-LCR1-4_Wheeler_Entry,106
+HSM,JSR-HSM-D3-CR2-EXIT,52
+LDC,JSR-LDC-D4-LR2-Four_Whler_Exit,2
