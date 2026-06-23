@@ -1,0 +1,4 @@
+scenario,total_events,denials,denial_rate_pct
+"BEFORE (Raw, unfiltered)",88728,31576,35.59
+AFTER Fix 1 (remove device fault - ID 0),88728,7749,8.73
+AFTER Fix 2 (also fix Facility Code Mismatch - 52 cards),88728,1135,1.28

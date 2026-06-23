@@ -1,0 +1,4 @@
+priority,card_count,total_attempts
+High priority (10+ attempts),26,6515
+Low priority (1-2 attempts),11,13
+Medium priority (3-9 attempts),15,86

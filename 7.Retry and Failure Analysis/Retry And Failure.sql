@@ -1,6 +1,5 @@
--- ============================================================
--- SECURITY BADGE EVENT ANALYSIS
--- SECTION 2: RETRY vs TRUE FAILURE ANALYSIS (FINAL)
+
+--RETRY vs TRUE FAILURE ANALYSIS (FINAL)
 -- ============================================================
 -- Goal: Of the 7,749 genuine denials (from Section 1), check
 -- whether some of these are just "quick retries" that resolved

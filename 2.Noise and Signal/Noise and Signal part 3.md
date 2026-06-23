@@ -94,8 +94,7 @@ WHERE CardholderID = '282'
 > the "ee" in Wheeler) instead of `4_Wheeler_Exit`. Exact-match
 > string comparisons silently miss spelling inconsistencies like
 > this. The corrected query uses `IN (...)` with all known spelling
-> variants. **Lesson: always check `SELECT DISTINCT` on a text
-> column before filtering on it with exact-match conditions.**
+> variants.
 
 The remaining 52 events (0.9%) are at `JSR-HSM-D3-CR2-EXIT`, which is
 a different door type, not a vehicle gate — small enough to treat as

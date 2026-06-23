@@ -1,4 +1,4 @@
-# Section 6 — Sequence & Behavioral Pattern Detection
+# Section 4 — Sequence & Behavioral Pattern Detection
 
 ## Building on Sections 1, 2, and 3
 
