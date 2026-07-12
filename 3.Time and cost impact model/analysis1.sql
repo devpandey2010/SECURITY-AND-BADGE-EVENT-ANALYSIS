@@ -1,4 +1,3 @@
-
 select * from genuine_events;
 
 select Hour,count(*) as genuine_denial_counts

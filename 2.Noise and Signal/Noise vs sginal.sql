@@ -119,6 +119,32 @@ ORDER BY denied DESC;
 -- and long IDs (real badge-number format). This split needed
 -- further checking — see Check 5.
 
+select count(DISTINCT CardholderID) as total
+from badge_events
+where CardholderID<=594 and CardholderID not in('0','594');
+
+select CardholderID,
+count(case when AccessResult='Denied' then 1 end) as total_denial,
+count(*) as total,
+round(count(case when AccessResult='Denied' then 1 end)*100.0/count(*),2) as total_denial_pct
+from badge_events
+group by CardholderID
+having count(case when AccessResult='Denied' then 1 end)>=5 and round(count(case when AccessResult='Denied' then 1 end)*100.0/count(*),2)=100
+order by total_denial_pct desc;
+
+select distinct(DenialReason)
+from badge_events;
+
+select CardholderID,
+count(case when AccessResult='Denied' then 1 end) as total_denial,
+count(*) as total,
+round(count(case when AccessResult='Denied' then 1 end)*100.0/count(*),2) as total_denial_pct
+from badge_events
+where CardholderID>594
+group by CardholderID
+having count(case when AccessResult='Denied' then 1 end)>=5 and round(count(case when AccessResult='Denied' then 1 end)*100.0/count(*),2)=100;
+
+
 -- Check 5: find the natural break in the ID number range, instead
 -- of guessing a cutoff
 SELECT DISTINCT CAST(CardholderID AS INTEGER) AS id_num
@@ -188,7 +214,7 @@ ORDER BY cnt DESC;
 SELECT DenialReason, COUNT(*) 
 FROM badge_events 
 WHERE CardholderID NOT IN ('0','282') 
-  AND CAST(CardholderID AS INTEGER) > 594
+  AND CAST(CardholderID AS INTEGER) >= 594
   AND AccessResult = 'Denied'
 GROUP BY DenialReason 
 ORDER BY COUNT(*) DESC;
@@ -253,3 +279,24 @@ SELECT
 FROM badge_events;
 -- FINAL RESULT: raw_denials = 31576, genuine_denials = 7749,
 -- true_denial_rate_pct = 8.73
+
+
+select 
+EventClass, 
+shift,
+    COUNT(*) AS events, 
+    COUNT(DISTINCT CardholderID) AS unique_ids,
+    SUM(CASE WHEN AccessResult='Denied' THEN 1 ELSE 0 END) AS denied
+    from badge_events
+    group by shift,EventClass;
+
+
+    select CardholderID,
+    count(case when AccessResult='Denied' then 1 end) as total_denials,
+    count(*) as total_attempts,
+    round(count(case when AccessResult='Denied' then 1 end)*100.0/count(*),2) as pct_denials
+    from badge_events
+    where EventClass='GENUINE_NORMAL' and DenialReason='Invalid Badge'
+    group by CardholderID
+    having count(case when AccessResult='Denied' then 1 end)>=5 and round(count(case when AccessResult='Denied' then 1 end)*100.0/count(*),2)=100
+    order by pct_denials desc;

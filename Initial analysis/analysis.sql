@@ -32,6 +32,12 @@ from badge_events
 group by event
 order by total_count_per_event desc;
 
+select DenialReason,
+count(case when AccessResult='Denied' then  1 end) as total_denial,
+round(count(case when AccessResult='Denied' then 1 end)*100.0/(select count(*) from badge_events where AccessResult='Denied'),2) as pct
+from badge_events
+group by DenialReason;
+
 ---- ============================================================
 -- SECTION 2: ZONE ANALYSIS
 -- ============================================================
@@ -77,7 +83,7 @@ count(case when AccessResult="Denied" then 1 end) as total_denied_session,
 round(count(case when AccessResult="Denied" then 1 end)*100.0/count(*),2) as denial_rate
 from badge_events
 group by Hour
-order by Hour;
+order by denial_rate desc;
 
 -- 3.2 Shift-wise breakdown — Morning / Afternoon / Night
 
@@ -137,11 +143,12 @@ SELECT
     Zone,
     AccessPointType,
     Direction,
+    Denialreason,
     COUNT(*) AS total_denials,
     COUNT(DISTINCT CardholderID)  AS unique_denied_cards
 FROM badge_events
 WHERE AccessResult = 'Denied'
-GROUP BY Device
+GROUP BY Device,DenialReason
 ORDER BY total_denials DESC
 LIMIT 10;
 
@@ -162,6 +169,15 @@ WHERE Event = 'Invalid Facility Code'
 GROUP BY Zone
 ORDER BY invalid_facility_code_count DESC;
 
+
+select CardholderID,
+DenialReason,
+zone,
+count(case when AccessResult='Denied' then 1 end) as total_denials
+from badge_events
+group by CardholderID,DenialReason,zone;
+
+
 -- ============================================================
 -- SECTION 5: ACCESS POINT ANALYSIS
 -- ============================================================
@@ -171,8 +187,8 @@ SELECT
     COUNT(*)  AS total_events,
     count(CASE WHEN AccessResult = 'Granted' THEN 1 end)AS granted,
     count(CASE WHEN AccessResult = 'Denied'  THEN 1 End) AS denied,
-    ROUND(count(CASE WHEN AccessResult = 'Denied' THEN 1.0 END)
-          / COUNT(*) * 100, 1)  AS denial_rate_pct
+    ROUND(count(CASE WHEN AccessResult = 'Denied' THEN 1.0 END)*100.0
+          / COUNT(*),1)  AS denial_rate_pct
 FROM badge_events
 GROUP BY AccessPointType
 ORDER BY total_events DESC;
@@ -222,12 +238,11 @@ Select CardholderID,
 count(*) as total_no_of_visit,
 count(case when AccessResult="Granted" then 1 end)  as number_of_time_granted,
 count(case when AccessResult="Denied" then 1 end) as number_of_time_denied,
-round(coalesce(case when AccessResult="Denied" then 1 end*100.0/count(*),0),2) as denial_rate_per_cardholder,
+round(count(case when AccessResult="Denied" then 1 end)*100.0/count(*),2) as denial_rate_per_cardholder,
 count(distinct zone) as diff_zone_visited
 from badge_events
-where CardholderID not in('0','282')
 group by CardholderID
-order by count(*) desc;
+order by denial_rate_per_cardholder desc;
 
 -- 6.2 Repeat denial offenders — denied 10+ times
 select CardholderID,
@@ -252,9 +267,37 @@ SELECT
 FROM badge_events
 GROUP BY CardholderID
 HAVING SUM(CASE WHEN AccessResult = 'Granted' THEN 1 ELSE 0 END) = 0
-   AND COUNT(*) >= 3
-ORDER BY total_attempts DESC
-LIMIT 20;
+   AND COUNT(*) >= 5
+ORDER BY total_attempts DESC;
+
+---How many devices are present in eacch zone
+
+select zone,count(distinct device) as number_of_devices
+from badge_events
+group by zone;
+
+select CardholderID,
+device,
+count(case when AccessResult='Denied' then 1 end) as total_denials
+from badge_events
+where CardholderID='0' and DenialReason='Invalid Badge'
+group by CardholderID,device;
+
+
+--only for LTG but it only cover 40% we have to go more deeper
+select CardholderID,
+device,
+count(case when AccessResult='Denied' then 1 end) as total_denials
+from badge_events
+where CardholderID='282' and zone='LTG'and DenialReason='Invalid Facility Code'
+group by CardholderID,device;
+
+select cardholderid,
+count(case when AccessResult='Denied' then 1 end) as total_denials
+from badge_events
+where DenialReason='Invalid Facility Code'
+group by CardholderID;
+
 
 -- ============================================================
 -- SECTION 7: SECURITY FLAGS
@@ -295,7 +338,7 @@ ORDER BY denials DESC;
 -- 8.1 Running total of denied events by hour (cumulative denial load)
 select hour,
 count(*) as hourly_denials,
-sum(count(*))over(order by hour) as running_denials
+sum(count(*))over(order by hour rows between UNBOUNDED PRECEDING and CURRENT row) as running_denials
 from badge_events
 where AccessResult="Denied"
 group by hour;
@@ -346,7 +389,7 @@ WHERE rnk = 1
 ORDER BY hourly_denials DESC;
 
 
-
+select 
 
 
 

@@ -1,6 +1,6 @@
 
 -- ============================================================
--- SECTION 6: SEQUENCE & BEHAVIORAL PATTERN DETECTION (FINAL)
+-- SECTION 4: SEQUENCE & BEHAVIORAL PATTERN DETECTION (FINAL)
 -- ============================================================
 -- Goal: Among GENUINE_NORMAL cardholders only (excluding the
 -- already-explained Facility Code Mismatch group from Section 1),
